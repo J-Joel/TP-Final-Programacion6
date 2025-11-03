@@ -1,0 +1,122 @@
+﻿@model IEnumerable<Dirigente>
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Lista de Dirigentes";
+    Layout = null;
+    int? userId = HttpContextAccessor.HttpContext.Session.GetInt32("UserId");
+    string userRol = HttpContextAccessor.HttpContext.Session.GetString("Rol");
+}
+<div class="panel-body panel-eff">
+    <div class="conte-Text">
+        @if (Model != null && Model.Any())
+        {
+            <p>¡Hola, para poder acceder al panel de acciones, tiene que ser un administrador!</p>
+        }
+        else
+        {
+            <p>¡¡¡No se cargaron datos!!!</p>
+        }
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Apellido)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaNacimiento)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Dni)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var dirigente in Model)
+                    {
+                        <tr class="filaget">
+                            <td>
+                                @dirigente.Nombre
+                            </td>
+                            <td>
+                                @dirigente.Apellido
+                            </td>
+                            <td>
+                                @dirigente.FechaNacimiento
+                            </td>
+                            <td>
+                                @dirigente.Dni
+                            </td>
+                            <td hidden>
+                                <input type="radio" name="selectedID" value="@dirigente.DirigenteId" />
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td>
+                            ---
+                        </td>
+                        <td>
+                            ---
+                        </td>
+                        <td>
+                            ---
+                        </td>
+                        <td>
+                            ---
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (userId.HasValue && userRol == "Admin")
+{
+    <aside class="panel-der panel-eff">
+        <input type="radio" id="actionActivo" hidden />
+        <ul class="panels-conte">
+            <li>
+                <a class="accion-link" href="#" data-form-url="@Url.Action("agregar", "dirigente")">Añadir</a>
+            </li>
+            <li id="conteAction" class="conteAction">
+                <ul class="panels-conte">
+                    <li>
+                        <a class="accion-link" id="btnEditar" href="#" data-form-url="@Url.Action("modificar", "dirigente")">Editar</a>
+                    </li>
+                    <li>
+                        <a class="accion-link" id="btnDetalle" href="#" data-form-url="@Url.Action("detalle", "dirigente")">Detalle</a>
+                    </li>
+                    <li>
+                        <a id="openBorrar" href="#">Borrar</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </aside>
+
+    <div id="deleteModal" class="modalPrincipal">
+        <div class="contentModal">
+            <span id="deleteCancel" class="cierreModal">&times;</span>
+            <div>
+                <h3>¿Esta seguro de eliminar al dirigente?</h3>
+                <ul class="deleteOpc">
+                    <li>
+                        <a class="accion-link" href="#" data-form-url="@Url.Action("eliminarDirigente", "dirigente")" id="btnEliminar">Eliminar</a>
+                    </li>
+                    <li>
+                        <a href="#" id="cancelDelete">Cancelar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+}

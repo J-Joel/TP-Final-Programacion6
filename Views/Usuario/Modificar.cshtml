@@ -1,0 +1,31 @@
+﻿@model UsuarioDTO
+@{
+    ViewData["Title"] = "Edicion de Usuario";
+}
+<div class="panel-body panel-eff">
+    <h4 class="detalle-titulo">Edicion de Usuario</h4>
+    <hr class="detalle-separador" />
+    <form asp-controller="usuario" asp-action="modificarUsuario" method="post" class="contForm">
+        <p>Complete los campos para modificar al usuario</p>
+        <input type="hidden" asp-for="UsuarioId" />
+        <div class="contEle">
+            <label for="UsuarioNombre" class="labelForm">Nombre de usuario</label>
+            <input type="text" id="UsuarioNombre" name="UsuarioNombre" value="@Model.UsuarioNombre" required />
+        </div>
+        <div class="contEle">
+            <label for="Contraseña" class="labelForm">Contraseña</label>
+            <input type="password" id="Contraseña" name="Contraseña" required />
+        </div>      
+        <div class="contEle">
+            <label for="Rol" class="labelForm">Rol</label>
+            <input type="text" id="Rol" name="Rol" value="@Model.Rol" required />
+        </div>
+        <div class="contEle">
+            <label asp-for="Activo" class="labelForm">Activo</label>
+            <input asp-for="Activo" type="checkbox"/>
+        </div>
+        <div>
+            <button type="submit">Modificar</button>
+        </div>
+    </form>
+</div>

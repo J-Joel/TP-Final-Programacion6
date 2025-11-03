@@ -1,0 +1,122 @@
+﻿@model IEnumerable<Club>
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Lista de Club";
+    Layout = null;
+    int? userId = HttpContextAccessor.HttpContext.Session.GetInt32("UserId");
+    string userRol = HttpContextAccessor.HttpContext.Session.GetString("Rol");
+}
+<div class="panel-body panel-eff">
+    <div class="conte-Text">
+        @if (Model != null && Model.Any())
+        {
+            <p>¡Hola, para poder acceder al panel de acciones, tiene que ser un administrador!</p>
+        }
+        else
+        {
+            <p>¡¡¡No se cargaron datos!!!</p>
+        }
+        <table class="config-table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nombre)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.NombreEstadio)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaFundacion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.UbicacionEstadio)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var club in Model)
+                    {
+                        <tr class="filaget">
+                            <td>
+                                @club.Nombre
+                            </td>
+                            <td>
+                                @club.NombreEstadio
+                            </td>
+                            <td>
+                                @club.FechaFundacion
+                            </td>
+                            <td>
+                                @club.UbicacionEstadio
+                            </td>
+                            <td hidden>
+                                <input type="radio" name="selectedID" value="@club.ClubId" />
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td>
+                            ---
+                        </td>
+                        <td>
+                            ---
+                        </td>
+                        <td>
+                            ---
+                        </td>
+                        <td>
+                            ---
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (userId.HasValue && userRol == "Admin")
+{
+    <aside class="panel-der panel-eff">
+        <input type="radio" id="actionActivo" hidden />
+        <ul class="panels-conte">
+            <li>
+                <a class="accion-link" href="#" data-form-url="@Url.Action("agregar", "club")">Añadir</a>
+            </li>
+            <li id="conteAction" class="conteAction">
+                <ul class="panels-conte">
+                    <li>
+                        <a class="accion-link" id="btnEditar" href="#" data-form-url="@Url.Action("modificar", "club")">Editar</a>
+                    </li>
+                    <li>
+                        <a class="accion-link" id="btnDetalle" href="#" data-form-url="@Url.Action("detalle", "club")">Detalle</a>
+                    </li>
+                    <li>
+                        <a id="openBorrar" href="#">Borrar</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </aside>
+
+    <div id="deleteModal" class="modalPrincipal">
+        <div class="contentModal">
+            <span id="deleteCancel" class="cierreModal">&times;</span>
+            <div>
+                <h3>¿Esta seguro de eliminar el club?</h3>
+                <ul class="deleteOpc">
+                    <li>
+                        <a class="accion-link" href="#" data-form-url="@Url.Action("eliminarClub", "club")" id="btnEliminar">Eliminar</a>
+                    </li>
+                    <li>
+                        <a href="#" id="cancelDelete">Cancelar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+}

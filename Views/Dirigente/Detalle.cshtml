@@ -1,0 +1,58 @@
+﻿@model Dirigente
+@{
+    ViewData["Title"] = @"Dirigente";
+}
+<div class="panel-body panel-eff">
+        <h4 class="detalle-titulo">Dirigente</h4>
+        <hr class="detalle-separador" />
+    <dl class="detalle">
+        <dt>
+            @Html.DisplayNameFor(model => model.DirigenteId)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.DirigenteId)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Apellido)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Apellido)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Dni)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Dni)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaNacimiento)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.FechaNacimiento)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ClubId)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.ClubId)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Rol)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Rol)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Activo)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Activo)
+        </dd>
+    </dl>
+</div>

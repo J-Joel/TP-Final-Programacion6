@@ -1,0 +1,58 @@
+﻿@model Club
+@{
+    ViewData["Title"] = "Club";
+}
+<div class="panel-body panel-eff">
+        <h4 class="detalle-titulo">Club</h4>
+        <hr class="detalle-separador" />
+    <dl class="detalle">
+        <dt>
+            @Html.DisplayNameFor(model => model.ClubId)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.ClubId)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CantidadSocios)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.CantidadSocios)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CantidadTitulos)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.CantidadTitulos)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaFundacion)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.FechaFundacion)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.UbicacionEstadio)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.UbicacionEstadio)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.NombreEstadio)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.NombreEstadio)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Activo)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Activo)
+        </dd>
+    </dl>
+</div>

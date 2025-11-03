@@ -1,0 +1,25 @@
+﻿@model TP_Final_Programacion6.Models.LoginRequest
+@{
+    Layout = null;
+}
+<h1>Iniciar sesion</h1>
+<form asp-controller="Usuario" asp-action="Logear" method="post">
+    <div class="mb-3">
+        <label for="Username" class="form-label">Nombre de Usuario</label>
+        <input type="text" class="form-control" id="Username" autocomplete="username" name="Username" value="@Model.Username" required>
+    </div>
+    <div class="mb-3">
+        <label for="Password" class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="Password" autocomplete="current-password" name="Password" required>
+    </div>
+    <div>
+        <button type="submit">Ingresar</button>
+    </div>
+</form>
+@if (ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+<p>
+    ¿No tienes cuenta? <a href="#" id="loginARegistro" data-form-url="@Url.Action("registro", "usuario")">Regístrate aquí</a>.
+</p>

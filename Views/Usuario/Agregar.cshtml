@@ -1,0 +1,26 @@
+﻿@model UsuarioDTO
+@{
+    ViewData["Title"] = "Nuevo Usuario";
+}
+<div class="panel-body panel-eff">
+    <h4 class="detalle-titulo">Nuevo Usuario</h4>
+    <hr class="detalle-separador" />
+    <form asp-controller="usuario" asp-action="agregarUsuario" method="post" class="contForm">
+        <p>Complete los campos para añadir al nuevo usuario</p>
+        <div class="contEle">
+            <label for="UsuarioNombre" class="labelForm">Nombre de usuario</label>
+            <input type="text" id="UsuarioNombre" name="UsuarioNombre" value="@Model.UsuarioNombre" required />
+        </div>
+        <div class="contEle">
+            <label for="Contraseña" class="labelForm">Contraseña</label>
+            <input type="password" id="Contraseña" name="Contraseña" required />
+        </div>
+        <div class="contEle">
+            <label for="Rol" class="labelForm">Rol</label>
+            <input type="text" id="Rol" name="Rol" value="@Model.Rol" required />
+        </div>
+        <div>
+            <button type="submit">Registrar</button>
+        </div>
+    </form>
+</div>

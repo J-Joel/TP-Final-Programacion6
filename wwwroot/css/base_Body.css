@@ -1,0 +1,330 @@
+﻿html {
+    min-height: 100%;
+    position: relative;
+}
+
+*, ::before, ::after {
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: transparent;
+    vertical-align: middle;
+    color: inherit !important;
+}
+
+body{
+    background-image: linear-gradient(to right, 
+    rgb(40, 40, 40), 
+    rgb(220, 220, 220),
+    rgb(40, 40, 40)
+    );
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+/********************************************* CSS Panel Titulo ***********************************************************************/
+/* Panel cabezera */
+.panel-titu {
+    height: 5%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Contenedor del texto */
+.panel-titu span {
+    display: flex;
+    user-select: none; /* No permite ser seleccionado */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 50%;
+    height: 100%;
+    /*cursor: pointer*/
+}
+.panel-titu span a {
+    font-size: 35px;
+    
+}
+/****************************************************** Auto Responsive *************************************************************/
+@media (max-width: 600px) {
+    .panel-titu span,
+    .nav-link.panel-eff::after,
+    .nav-link.panel-eff::before,
+    .panel-titu {
+        width: 100%;
+        border-radius: 0;
+    }
+}
+/*************************************************************************************************************************************/
+/********************************************* Clase de efectos para paneles (Dinamico) **********************************************/
+.panel-eff {
+    position: relative;
+    border-radius: 30px;
+    transition: all .3s, filter 1s;
+}
+/* Primera capa de la clase efectos */
+.panel-eff::before{
+    content: '';
+    position: absolute;
+    width: calc(100%);
+    height: inherit;
+    border-radius: inherit;
+    background-color: rgba(255,255,255);
+    opacity: 0;
+    z-index: -2;
+    transition: all .3s, filter 1s, opacity .5s;
+}
+/* Segunda capa de la clase efectos */
+.panel-eff::after{
+    content: '';
+    position: absolute;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    border-radius: inherit;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+    transition: all .3s, filter 1s;
+}
+/* Efectos para la capas de la clase efecto */
+.panel-eff:hover::after {
+    filter: drop-shadow(0 0 10px rgb(0,0,0));
+}
+.panel-eff:hover::before {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgb(255, 255, 255));
+}
+/* Efecto de seguimiento circular(Nececita js) */
+.nav-link{
+    background: radial-gradient(130px at var(--x,0) var(--y,0),white,rgba(0, 0, 0, 0.2)), transparent;
+    background-clip: text;
+}
+.nav-link:hover{
+    color:rgba(0, 0, 0, 0) !important;
+}
+/*************************************************************************************************************************************/
+/************************************************** CSS Contenedor Body **************************************************************/
+/* Propiedades del "body"(section) */
+.body-container {
+    margin: 3% 2% 2% 2%;
+    display: flex;
+    flex-grow: 1;
+    flex-wrap: wrap;
+    row-gap: 20px;
+    column-gap: 30px;
+    flex-direction: row;
+    height: auto;
+}
+/* Contenedor Principal */
+.panel-body {
+    flex-grow: 1;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    width: 40%;
+    height: 100%;
+    min-height: 70vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 40px 30px 40px;
+}
+.conte-Text {
+    padding: 30px 20px 30px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap:10px;
+    justify-content: start;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+}
+
+/****************************************************** Auto Responsive *************************************************************/
+@media (max-width: 600px) {
+    .contenedor-menu {
+        margin: 5% 0 5% 0;
+        width: 100%;
+    }
+    .panel-body.panel-eff {
+        border-radius: 0;
+    }
+    /* Contenedor del cuerpo */
+    .panel-body,
+    .body-container {
+        margin: 3% 0 2% 0;
+    }
+}
+/*************************************************************************************************************************************/
+/****************************************************** CSS FOOTER *******************************************************************/
+.panel-footer {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    position: relative;
+    bottom: auto;
+    margin-top: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    transition: all .3s ease;
+    z-index: 1000;
+}
+/* Efecto sobre al pasar sobre el footer */
+.panel-footer:hover{
+    background-color: rgba(0, 0, 0, 0.7);
+}
+/* Contenedores div del footer */
+.panel-footer > div { /* El > indica estrictamente que afecte a los elementos hijos del primer elemento(Sin eso puede afectar a todos los elementos dentro del elemento contenedor) */
+    display: flex;
+    position: relative;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    /*margin: 2%;*/
+    width: 80%;
+    z-index: 2;
+}
+/****************************************************** Auto Responsive *************************************************************/
+@media (max-width: 991px) {
+    /* Contenedores del footer */
+    .panel-footer > div {
+        width: 75%;
+    }
+}
+@media (max-width: 600px) {
+    /* Footer base */
+    .panel-footer {
+        height: auto;
+    }
+}
+/*************************************************************************************************************************************/
+/****************************************************** CSS tooltip ******************************************************************/
+/* Estilos del Tooltip Personalizado */
+#custom-tooltip {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: none; /* Permite hacer clic a través de él */
+    background-color: #444;
+    color: #fff;
+    border: 1px solid #666;
+    padding: 8px 12px;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    max-width: 250px;
+    line-height: 1.4;
+    font-size: 14px;
+}
+
+#custom-tooltip.hidden {
+    display: none;
+}
+
+#custom-tooltip p {
+    margin: 3px 0;
+    padding-left: 10px;
+    position: relative;
+}
+
+#custom-tooltip p::before {
+    content: ""; 
+    position: absolute;
+    left: 0;
+    color: #a0a0a0;
+}
+
+/********************* MODAL ******************************/
+.modalPrincipal {
+    display: none;
+    opacity: 0;
+    position: fixed;
+    z-index: 1050; /* Z-index alto para estar sobre la mayoría de otros elementos */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(0px);
+    /* display: flex; /* Se ajusta desde el script */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    transition: opacity .3s ease-in-out, backdrop-filter .3s;
+}
+.modalPrincipal:has(.contentModal:hover){
+    backdrop-filter:blur(15px);
+}
+.modalPrincipal.show {
+    display: flex;
+    opacity: 1;
+}
+.contentModal {
+    position: relative;
+    padding: 20px 30px 20px 30px;
+    display: flex;
+    flex-grow: 1;
+    flex-wrap: wrap;
+    /* align-items: start;*/
+    justify-content: center;
+    text-align: center;
+    row-gap: 5px;
+    column-gap: 5px;
+    border-radius: 30px;
+    /* Tamaño del contenido */
+    width: 95%; /* Ancho en pantallas pequeñas */
+    max-width: 600px; /* Ancho máximo en pantallas grandes */
+    /* Asegura que el contenido no se desborde */
+    overflow-y: auto; /* Permite scroll dentro del contenido si es necesario */
+    max-height: 90vh; /* Altura máxima para que quepa en la mayoría de las pantallas */
+    transition: all .3s, filter 1s;
+}
+.contentModal::before {
+    content: '';
+    top:2px;
+    position: absolute;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    border-radius: inherit;
+    background-color: rgba(0,0,0,0.4);
+    z-index: -2;
+    transition: all .3s, filter 1s;
+}
+.contentModal:hover {
+    background-color: rgba(255,255,255);
+    filter: drop-shadow(0 0 10px #000000);
+}
+.contentModal:hover .modalPrincipal {
+    backdrop-filter: blur(0px);
+}
+.contentModal:hover::before {
+    background-color: rgba(0,0,0,0.8);
+    filter: drop-shadow(0 0 5px white);
+}
+.cierreModal {
+    color: #aaa; /* Color gris suave */
+    /* Posicionamiento absoluto respecto a .modal-content */
+    position: absolute;
+    top: 5px; /* Distancia desde arriba del modal-content */
+    right: 15px; /* Distancia desde la derecha del modal-content */
+    font-size: 25px; /* Tamaño grande */
+    cursor: pointer; /* Indica que es clickeable */
+    transition: color 0.3s ease; /* Animación suave al pasar el ratón */
+}
+.cierreModal:hover,
+.cierreModal:focus {
+    color: rgba(255,255,255); /* Color más oscuro al pasar el ratón */
+    text-decoration: none; /* Elimina subrayado */
+}

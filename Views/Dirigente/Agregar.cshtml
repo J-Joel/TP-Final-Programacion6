@@ -1,0 +1,51 @@
+﻿@model Dirigente
+@{
+    ViewData["Title"] = "Nuevo Dirigente";
+}
+<div class="panel-body panel-eff">
+    <h4 class="detalle-titulo">Nuevo Dirigente</h4>
+    <hr class="detalle-separador" />
+    <form asp-controller="dirigente" asp-action="agregarDirigente" method="post" class="contForm">
+        <p>Complete los campos para añadir al nuevo Dirigente</p>
+        <div class="contEle">
+            <label for="Nombre" class="labelForm">Nombre</label>
+            <input type="text" id="Nombre" name="Nombre" value="@Model.Nombre" required/>
+        </div>
+        <div class="contEle">
+            <label for="Apellido" class="labelForm">Apellido</label>
+            <input type="text" id="Apellido" name="Apellido" value="@Model.Apellido" required />
+        </div>
+        <div class="contEle">
+            <label for="FechaNacimiento" class="labelForm">Fecha de nacimiento</label>
+            <input type="date" id="FechaNacimiento" name="FechaNacimiento" value="@(Model.FechaNacimiento.HasValue? Model.FechaNacimiento.Value.ToString("yyyy-MM-dd") : string.Empty)" required />
+        </div>
+        <div class="contEle">
+            <label for="Dni" class="labelForm">DNI</label>
+            <input type="number" id="Dni" name="Dni" value="@(Model.Dni.HasValue? Model.Dni.Value : string.Empty)" required />
+        </div>
+        <div class="contEle">
+            <label for="ClubId" class="labelForm">Club</label>
+            <select id="ClubId" name="ClubId" required>
+                <option value="" disabled selected>Seleccione un Club</option>
+                @foreach (var club in Model.ListaClub)
+                {
+                    if(club.ClubId == Model.ClubId)
+                    {
+                        <option value="@club.ClubId" selected>@club.Nombre</option>
+                    }
+                    else
+                    {
+                        <option value="@club.ClubId">@club.Nombre</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="contEle">
+            <label for="Rol" class="labelForm">Rol</label>
+            <input type="text" id="Rol" name="Rol" value="@Model.Rol" required />
+        </div>
+        <div>
+            <button type="submit">Registrar</button>
+        </div>
+    </form>
+</div>

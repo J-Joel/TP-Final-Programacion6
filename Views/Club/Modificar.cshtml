@@ -1,0 +1,43 @@
+﻿@model Club
+@{
+    ViewData["Title"] = "Edicion de Club";
+}
+<div class="panel-body panel-eff">
+    <h4 class="detalle-titulo">Edicion de Club</h4>
+    <hr class="detalle-separador" />
+    <form asp-controller="club" asp-action="modificarClub" method="post" class="contForm">
+        <p>Complete los campos para modificar al club</p>
+        <input type="hidden" asp-for="ClubId" />
+        <div class="contEle">
+            <label for="Nombre" class="labelForm">Nombre</label>
+            <input type="text" id="Nombre" name="Nombre" value="@Model.Nombre" required />
+        </div>
+        <div class="contEle">
+            <label for="FechaFundacion" class="labelForm">Fecha de fundacion</label>
+            <input type="date" id="FechaFundacion" name="FechaFundacion" value="@(Model.FechaFundacion.HasValue? Model.FechaFundacion.Value.ToString("yyyy-MM-dd") : string.Empty)" required />
+        </div>
+        <div class="contEle">
+            <label for="NombreEstadio" class="labelForm">Nombre del Estadio</label>
+            <input type="text" id="NombreEstadio" name="NombreEstadio" value="@Model.NombreEstadio" required />
+        </div>
+        <div class="contEle">
+            <label for="UbicacionEstadio" class="labelForm">Ubicacion del Estadio</label>
+            <input type="text" id="UbicacionEstadio" name="UbicacionEstadio" value="@Model.UbicacionEstadio" required />
+        </div>
+        <div class="contEle">
+            <label for="CantidadTitulos" class="labelForm">Cantidad de titulos</label>
+            <input type="number" id="CantidadTitulos" name="CantidadTitulos" value="@(Model.CantidadTitulos.HasValue? Model.CantidadTitulos.Value : string.Empty)" required />
+        </div>
+        <div class="contEle">
+            <label for="CantidadSocios" class="labelForm">Cantidad de socios</label>
+            <input type="number" id="CantidadSocios" name="CantidadSocios" value="@(Model.CantidadSocios.HasValue? Model.CantidadSocios.Value : string.Empty)" required />
+        </div>
+        <div class="contEle">
+            <label asp-for="Activo" class="labelForm">Activo</label>
+            <input asp-for="Activo" type="checkbox"/>
+        </div>
+        <div>
+            <button type="submit">Modificar</button>
+        </div>
+    </form>
+</div>

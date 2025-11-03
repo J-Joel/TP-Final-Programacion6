@@ -1,0 +1,40 @@
+﻿@model UsuarioDTO
+@{
+    ViewData["Title"] = "Usuario";
+}
+<div class="panel-body panel-eff">
+        <h4 class="detalle-titulo">Usuario</h4>
+        <hr class="detalle-separador" />
+    <dl class="detalle">
+        <dt>
+            @Html.DisplayNameFor(model => model.UsuarioId)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.UsuarioId)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.UsuarioNombre)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.UsuarioId)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Contraseña)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Contraseña)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Rol)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Rol)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Activo)
+        </dt>
+        <dd >
+            @Html.DisplayFor(model => model.Activo)
+        </dd>
+    </dl>
+</div>

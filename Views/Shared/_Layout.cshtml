@@ -1,0 +1,119 @@
+﻿﻿@using Microsoft.AspNetCore.Authentication
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    int? userId = HttpContextAccessor.HttpContext.Session.GetInt32("UserId");
+    string userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>@ViewData["Title"]</title>
+        @*<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">*@
+        <link class="stylebase" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+        <link class="stylebase" rel="stylesheet" href="~/css/base_Body.css" asp-append-version="true" />
+        <link class="stylebase" rel="stylesheet" href="~/css/base_Menu.css" asp-append-version="true" />
+        <link class="stylebase" rel="stylesheet" href="~/css/base_Footer.css" asp-append-version="true" />
+        <link class="stylebase" rel="stylesheet" href="~/css/base_Noti.css" asp-append-version="true" />
+        <link class="stylebase" rel="stylesheet" href="~/css/base_DinamyViews.css" asp-append-version="true" />
+        @RenderSection("CSS", required: false)
+    </head>
+    <body>
+        @* === Menu de la pagina === *@
+        <nav class="menu-container" id="menu">
+            <div class="navmenu">
+                <input type="checkbox" id="central" hidden>
+                <label for="central" class="central">
+                    <i class="open ri-menu-line ri-2x"></i>
+                    <i class="close ri-close-line ri-2x"></i>
+                </label>
+                <ul class="menu">
+                    <li><a href="#" data-form-url="@Url.Action("lista", "socio")" class="btn-move nav-link"><div><span>Socio</span><i class="ri-group-line ri-2x"></i></div></a></li>
+                    <li><a href="#" data-form-url="@Url.Action("lista", "dirigente")" class="btn-move nav-link"><div><span>Dirigente</span><i class="ri-user-star-line ri-2x"></i></div></a></li>
+                    <li><a href="#" data-form-url="@Url.Action("lista", "club")" class="btn-move nav-link"><div><span>Club</span><i class="ri-community-line ri-2x"></i></div></a></li>
+                    <li><a href="#" data-form-url="@Url.Action("lista", "usuario")" class="btn-move nav-link"><div><span>Usuario</span><i class="ri-contacts-line ri-2x"></i></div></a></li>
+                </ul>
+            <ul class="submenu">
+                <!-- Si el usuario inicio sesion -->
+                @if (!userId.HasValue)
+                {
+                    <li><a href="#" data-form-url="@Url.Action("configuracion", "home")" class="btn-move"><span>Config</span><div><i class="ri-close-circle-line"></i></div></a></li>
+                    <li><a asp-controller="Home" asp-action=""><span>Inicio</span><div><i class="ri-home-line"></i></div></a></li>
+                    <li><a href="#" id="login" data-form-url="@Url.Action("login", "usuario")"><span>Ingresar</span><div><i class="ri-user-line"></i></div></a></li>
+                }
+                else
+                {
+                    <li><a href="#" id="logout" data-form-url="@Url.Action("logout", "usuario")" class="btn-move"><span>Desconectar</span><div><i class="ri-close-circle-line"></i></div></a></li>
+                    <li><a asp-controller="Home" asp-action=""><span>Inicio</span><div><i class="ri-home-line"></i></div></a></li>
+                    <li><a asp-controller="Usuario" asp-action=""><span>(@(userName))Perfil</span><div><i class="ri-user-line"></i></div></a></li>
+                }
+            </ul>
+            </div>
+        </nav>
+        <header class="panel-titu"><span class="nav-link panel-eff"><h1 id="tituSpan">@ViewData["Title"]</h1></span></header>
+        <section id="contenido-dinamico" class="body-container">
+            @RenderBody() @* === Aqui se carga el contenido principal de cada vista === *@
+            @* No es necesario, ya que se carga las vistas parciales por JS, pd: para asp.net, si es importante *@
+        </section>
+
+        <footer class="panel-footer">
+            <div class="">
+                <a asp-controller="Home" asp-action="">index</a>
+            </div>
+            <div>
+                |25/11/03|
+            </div>
+            <div class="separador"></div>
+        </footer>
+
+        @* === Formulario de sesion === *@
+        @if (!userId.HasValue)
+        {
+            <div id="dynamicModal" class="modalPrincipal">
+                <div class="contentModal">
+                    <span id="cierreModal" class="cierreModal">&times;</span>
+                    <div id="cuerpoModal">
+                        @* === El contenido del formulario (login o registro) se cargará aquí por AJAX === *@
+                    </div>
+                </div>
+            </div>
+        }
+        @* === Mensajes de estados (ARREGLAR) === *@
+        @if (TempData.Count() > 0)
+        {
+            <div class="conte-notif panel-eff">
+                <span class="cierre-notif">&times;</span>
+                @if (TempData["Completado"] != null)
+                {
+                    <div class="noti-Valido">
+                        <h4>Completado</h4>
+                        <p>@TempData["Completado"]</p>
+                    </div>
+                }
+                else if (TempData["Error"] != null)
+                {
+                    <div class="noti-Error">
+                        <h4>Error</h4>
+                        <p>@TempData["Error"]</p>
+                    </div>
+                }
+                else if (TempData["Advertencia"] != null)
+                {
+                    <div class="noti-Adver">
+                        <h4>Advertencia</h4>
+                        <p>@TempData["Advertencia"]</p>
+                    </div>
+                }
+            </div>
+        }
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        @*<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>*@
+        @*<partial name="_ValidationScriptsPartial" />*@
+        <script src="~/js/DinamyJs.js" asp-append-version="true"></script>
+        <script src="~/js/index.js" asp-append-version="true"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+    </body>
+</html>
